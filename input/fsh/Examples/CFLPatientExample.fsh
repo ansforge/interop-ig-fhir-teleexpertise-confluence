@@ -31,5 +31,5 @@ Description: "Exemple de ressource Patient dans une pré-demande de téléexpert
 * address[0].line[0].extension[1].url = "http://hl7.org/fhir/StructureDefinition/iso21090-ADXP-houseNumber"
 * address[0].line[0].extension[1].valueString = "17"
 
-* extension[multipleBirth].valueInteger = 1
+* multipleBirthInteger = 1
 

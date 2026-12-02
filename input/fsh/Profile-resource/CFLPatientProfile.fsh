@@ -18,5 +18,5 @@ Description: "Profil issu de FRCorePatientINSProfile"
 * telecom only FRCoreContactPointProfile
 * address only FRCoreAddressProfile
 
-// Contrainte à supprimer lors du passage à FRCore 3.0.0 (extension ajoutée dans FRCore)
-* extension contains FRCorePatientMultipleBirthExtension named multipleBirth 1..1
+* multipleBirth[x] only integer
+* multipleBirth[x] 1..1

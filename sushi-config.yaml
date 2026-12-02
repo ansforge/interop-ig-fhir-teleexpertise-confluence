@@ -42,7 +42,7 @@ parameters: #Parameters list - https://build.fhir.org/ig/FHIR/fhir-tools-ig/Code
 pages:
     index.md:
         title: Accueil
-    specification-fonctionnelles.md:
+    specification-fonctionnelle.md:
         title: Introduction
     specification-requerant.md:
         title: Flux de contexte administratif de demande de téléexpertise
@@ -63,7 +63,7 @@ pages:
 
 menu:
     Accueil: index.html
-    Vol. 1 - Etude fonctionnelle: specification-fonctionnelles.html
+    Vol. 1 - Etude fonctionnelle: specification-fonctionnelle.html
     Vol. 2 - Transactions:
         Envoi du contexte administratif (logiciel requérant → Confluences): specification-requerant.html
         Envoi de la demande (Confluences → LTLE): specification-ltle.html

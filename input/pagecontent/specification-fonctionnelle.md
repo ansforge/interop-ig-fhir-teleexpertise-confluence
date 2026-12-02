@@ -1,4 +1,4 @@
-### Périmètre Fonctionnelles
+### Périmètre fonctionnel
 
 #### Objectifs
 
@@ -33,7 +33,7 @@ Quatre fonctionnalités sont identifiées :
 
     Le requérant doit pouvoir visualiser l’ensemble de ses demandes faites depuis Confluences TLE afin d’avoir une visibilité sur celles clôturées, en attente de traitement etc. 
 
-    Il sera possible de faire des recherches dans cette liste : par patient, par spécialité de l’offre, par offre, par statut de la demande etc. Par défaut, seules les demande en cours sont visibles. 
+    Il sera possible de faire des recherches dans cette liste : par patient, par spécialité de l’offre, par offre, par statut de la demande etc. Par défaut, seules les demandes en cours sont visibles. 
 
     L’accès à la demande dans le logiciel de TLE doit être possible depuis cette liste. 
 
@@ -41,9 +41,9 @@ Quatre fonctionnalités sont identifiées :
 
     Depuis Confluences téléexpertise, le requérant doit pouvoir accéder : 
 
-    - A une page permettant de saisir une demande de téléexpertise en se basant sur l’URL présente dans la description d’une offre. 
+    - À une page permettant de saisir une demande de téléexpertise en se basant sur l’URL présente dans la description d’une offre. 
 
-    - A la page d’une demande déjà saisie afin de pouvoir notamment rajouter des informations si besoin et consulter le compte-rendu du requis. 
+    - À la page d’une demande déjà saisie afin de pouvoir notamment rajouter des informations si besoin et consulter le compte-rendu du requis. 
 
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./workflow-requerant.png" alt="workflow d'un envoi d'une demande de téléexpertise" style="max-width: 100%; height: auto; text-align: center;">
@@ -86,7 +86,7 @@ Seules les offres qui remplissent toutes les conditions suivantes sont à expose
 
 <table class="mon-tableau">
     <tr >
-        <td colspan="2" style="background-color: #f2f2f2 !important;">Critère l’URL ou la MSS existe</td>
+        <td colspan="2" style="background-color: #f2f2f2 !important;">Critère : l’URL ou la MSS existe</td>
     </tr>
     <tr>
         <td>Classe</td>
@@ -106,7 +106,7 @@ Seules les offres qui remplissent toutes les conditions suivantes sont à expose
     </tr>
     <tr>
         <td>Attribut</td>
-        <td>« niveauConfidentialite»</td>
+        <td>« niveauConfidentialite »</td>
     </tr>
     <tr>
         <td>NOS</td>
@@ -155,7 +155,7 @@ L’objectif de cette section est de spécifier la gestion des comptes utilisate
 Nous utiliserons les API REST du standard FHIR afin de standardiser les échanges.
 
 Afin d’optimiser l’expérience utilisateur, il est nécessaire d’automatiser la création de compte utilisateur dans le LTLE. C'est ce qu'on appelle l'inscription silencieuse.
-Pour ce faire, nous utiliserons les données administratives du requérant présents dans la ressource FHIR Practitioner contenue dans le Bundle de la demande envoyée vers le LTLE. 
+Pour ce faire, nous utiliserons les données administratives du requérant présentes dans la ressource FHIR Practitioner contenue dans le Bundle de la demande envoyée vers le LTLE. 
 Le bundle de la demande est envoyé lorsque le requérant a choisi l’offre qui lui correspond et cliqué sur le bouton d’envoi.
 
 <div style="max-width: 100vw; overflow: hidden;">
@@ -163,8 +163,8 @@ Le bundle de la demande est envoyé lorsque le requérant a choisi l’offre qui
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 2. Flux POST des données requérant</p>
 </div>
 
-A terme, nous pourrons également récupérer les données du requérant (son ID Nat par exemple) dans le jeton user_info de ProSanté Connect.
-Dès qu’une demande est envoyée vers le logiciel de téléexpertise, celui-ci va devoir contrôler si le RPPS (autre identifiant national si pas de RPPS) associée au requérant est reliée à un compte utilisateur existant. 
+À terme, nous pourrons également récupérer les données du requérant (son ID Nat par exemple) dans le jeton user_info de Pro Santé Connect.
+Dès qu’une demande est envoyée vers le logiciel de téléexpertise, celui-ci va devoir contrôler si le RPPS (autre identifiant national si pas de RPPS) associé au requérant est relié à un compte utilisateur existant. 
 S’il existe, le requérant se connecte sur son compte directement sur la page de la demande correspondante du LTLE, sinon un compte est créé en utilisant les données présentes dans la ressource Practitioner. (Voir schéma)
 
 <div style="max-width: 100vw; overflow: hidden;">
@@ -172,7 +172,7 @@ S’il existe, le requérant se connecte sur son compte directement sur la page 
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 3. Workflow de la gestion des comptes utilisateurs envisagé</p>
 </div>
 
-Règles de gestions :
+Règles de gestion :
 
 -   Lors de la création du compte, envoyer un mail de confirmation de création de compte.
     

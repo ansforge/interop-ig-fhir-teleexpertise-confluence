@@ -15,10 +15,10 @@ Pour rappel voici le cycle de vie des statuts d’une demande :
 
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./cycle-vie-statuts.png" alt="Workflow cycle de vie des statuts d'une demande" style="max-width: 100%; height: auto; text-align: center;">
-  <p class="caption" style = "text-align: center; font-style: italic;">Figure 1 Workflow cycle de vie des statuts d'une demande</p>
+  <p class="caption" style = "text-align: center; font-style: italic;">Figure 1. Workflow cycle de vie des statuts d'une demande</p>
 </div>
 
-#### Cas d’usages
+#### Cas d’usage
 
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./usecase-statuts.png" alt="UseCase Statuts" style="max-width: 100%; height: auto; text-align: center;">
@@ -36,7 +36,7 @@ Pour rappel voici le cycle de vie des statuts d’une demande :
 
 ##### Protocoles
 
-Dans ce cas, la récupération des statuts des demandes par le logiciel de Confluence Téléexpertise sera faite à travers des requêtes de type GET lorsque le requérant clique pour accéder sur la vue des statuts de Confluence Téléexpertise.
+Dans ce cas, la récupération des statuts des demandes par le logiciel de Confluence Téléexpertise sera faite à travers des requêtes de type GET lorsque le requérant clique pour accéder à la vue des statuts de Confluence Téléexpertise.
 
 Le flux GET est fait pour chaque LTLE connu et interfacé à Confluences. Confluences agrège ensuite les différentes réponses dans une « vue » statuts.
 
@@ -99,7 +99,7 @@ Il s’agit d’une interaction Search.
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 4. Flux de récupération des statuts, méthode GET</p>
 </div>
 
-La récupération de ce flux se fera au travers d’un bundle de type Searchset.
+La récupération de ce flux se fera au travers d’un bundle de type searchset.
 
 Le flux statuts sera effectué par confluence à chaque appel de la vue statuts dans l’IHM Confluences TLE.
 
@@ -108,7 +108,7 @@ Dans les spécifications de l’envoi de la demande de téléexpertise, nous avi
 En V1 de ce flux nous avions choisi de faire porter les statuts de la demande par la ressource « Procedure » et notamment l’attribut procedure.status. Cependant, le jeu de valeur associé est très limité et très contraint. Ensuite, nous nous sommes intéressés à la ressource « Task » et l’attribut task.status, tout aussi contraint mais moins limité. En effet, cette ressource Task possède une liste de statuts répondant au mieux à notre besoin (pouvoir distinguer le statut « demande publiée » et « demande en cours »).
 
 Finalement, suite à des échanges avec plusieurs experts techniques remarquant la complexité d’embarquer plusieurs ressources seulement pour obtenir un statut manquant, nous avons décidé d’utiliser la ressource ServiceRequest pour porter à la fois les informations liées à la demande de téléexpertise et l’évolution de son statut.
-A cette fin, nous avons ajouté une extension : statusReason dans la ressource ServiceRequest. Cette extension nous permet de rajouter des informations sur un statut de la demande (concrètement, elle nous permet de séparer un statut en deux). Cette extension est directement présente dans la structure de la ressource FHIR R6 de ServiceRequest, ce qui conforte notre démarche.
+À cette fin, nous avons ajouté une extension : statusReason dans la ressource ServiceRequest. Cette extension nous permet de rajouter des informations sur un statut de la demande (concrètement, elle nous permet de séparer un statut en deux). Cette extension est directement présente dans la structure de la ressource FHIR R6 de ServiceRequest, ce qui conforte notre démarche.
 Ainsi, on spécifie le statut « active » de la demande soit en « demande publiée » ou soit en « demande en cours ».
 
 Si la requête permettant de récupérer les statuts s’est bien déroulée : 
@@ -123,8 +123,8 @@ Autres erreurs communes :
 Un code HTTP 401 Unauthorized est retourné si l’authentification est non valide.
 Un code HTTP 403 Forbidden est retourné lorsque l’authentification ne possède pas les autorisations nécessaires.
 Un code HTTP 400 Bad Request est retourné lorsqu’il y a des erreurs dans la requête.
-Un code HTTP 404 Unknown est retourné si la ressource ciblée est introuvable.
-Un code http 503 Service unavailable est retourné si la ressource ciblée est plantée.
+Un code HTTP 404 Not Found est retourné si la ressource ciblée est introuvable.
+Un code HTTP 503 Service Unavailable est retourné si le service est indisponible.
 
 **Critères de recherche** :
 
@@ -135,7 +135,7 @@ Un code http 503 Service unavailable est retourné si la ressource ciblée est p
         <td>Paramètre</td>
         <td>Type</td>
         <td>Obligatoire</td>
-        <td>Carninalité</td>
+        <td>Cardinalité</td>
     </tr>
     <tr>
         <td>1</td>
@@ -156,7 +156,7 @@ Un code http 503 Service unavailable est retourné si la ressource ciblée est p
     <tr>
         <td>3</td>
         <td>Date de mise à jour</td>
-        <td>Meta.lastupdated</td>
+        <td>meta.lastUpdated</td>
         <td>date</td>
         <td>oui</td>
         <td>[1..1]</td>
@@ -231,8 +231,8 @@ Les protocoles et la sécurité de ceux-ci peuvent évoluer pour suivre l’éta
 Concernant le flux 1’, il est attendu en réponse du LTLE, lorsque la ressource est créée : 
 -	Un code 200 OK
 -	Un bundle de type transaction-response dans le body
-Concernant le flux 1’, Il y a 2 types de requêtes possible pour mettre à jour une ressource : PUT et PATCH.
-PATCH permet de faire des modifications partielles d’une ressource, cela devra être utilisé lorsqu’il y a seulement des modifications de données des attributs statuts et statusReason.  Dans les cas où on ajoute, en plus du changement de statuts et statusReason, de nouvelles ressources comme le « performer » practitionerRole (référence le requis qui répond à la demande), il faudra utiliser PUT (update).
+Concernant le flux 1’, il y a 2 types de requêtes possibles pour mettre à jour une ressource : PUT et PATCH.
+PATCH permet de faire des modifications partielles d’une ressource, cela devra être utilisé lorsqu’il y a seulement des modifications de données des attributs statuts et statusReason.  Dans les cas où on ajoute, en plus du changement de statuts et statusReason, de nouvelles ressources comme le « performer » PractitionerRole (référence le requis qui répond à la demande), il faudra utiliser PUT (update).
 
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./flux-put-recuperation-statuts.png" alt="Flux de récupération des statuts, méthode PUT/PATCH" style="max-width: 100%; height: auto; text-align: center;">
@@ -250,7 +250,7 @@ Si la mise à jour est un succès, le serveur confluences répond en renvoyant �
 -	Un header ETag contenant le nouvel identifiant de version de la ressource mise à jour.
 Si la mise à jour échoue, le serveur doit répondre :
 
--	Un header avec un un code erreur HTTP 4XX ou 5XX.
+-	Un header avec un code erreur HTTP 4XX ou 5XX.
 -	Un body contenant une ressource OperationOutcome qui donne les détails sur la raison de l’échec
 
 ##### Standards utilisés
@@ -277,7 +277,7 @@ Les profils définis par ce guide pour ces flux sont les suivants :
 
 ##### Contenu des flux
 
-Nous décrivons ici les surcontraintes par rapports aux profils standards indiqués supra. Nous avons également laissé les attributs obligatoires.
+Nous décrivons ici les surcontraintes par rapport aux profils standards indiqués supra. Nous avons également laissé les attributs obligatoires.
 
 Dans toutes les ressources décrites ci-après, les éléments « meta » sont obligatoires (source et profile).
 

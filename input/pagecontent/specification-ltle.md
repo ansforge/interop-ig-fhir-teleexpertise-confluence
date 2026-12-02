@@ -5,9 +5,9 @@ Ce chapitre décrit les données liées à la demande effectuée par un professi
 
 Nous avons fait le choix de normer ce flux en FHIR (R4) qui est la norme d’API la plus utilisée à ce jour en santé.
 
-Étant donné qu’il n’existe pas de CI-SIS ni de modélisation française adapté à notre cas d’usage, nous avons essayé de se rapprocher le plus possible des volets CI-SIS proches fonctionnellement (ROR, Annuaire Santé) et lorsque ce n’était pas possible, nous avons modélisé à partir de [FrCore](https://hl7.fr/ig/fhir/core/) d’InteropSanté France.
+Étant donné qu’il n’existe pas de CI-SIS ni de modélisation française adaptée à notre cas d’usage, nous avons essayé de nous rapprocher le plus possible des volets CI-SIS proches fonctionnellement (ROR, Annuaire Santé) et lorsque ce n’était pas possible, nous avons modélisé à partir de [FrCore](https://hl7.fr/ig/fhir/core/) d’InteropSanté France.
 
-### Cas d’usages
+### Cas d’usage
 
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./usecase.png" alt="Use case demande de téléexpertise" style="max-width: 100%; height: auto; text-align: center;">
@@ -67,12 +67,12 @@ L’émission des flux de demandes de téléexpertise par Confluence Téléexper
         <td>Description</td>
     </tr>
     <tr>
-        <td>Flux 1: DemandeTeleexpertise</td>
+        <td>Flux 1 : DemandeTeleexpertise</td>
         <td>Ce flux permet de faire passer le contexte patient, demande de téléexpertise et Requérant au LTLE</td>
     </tr>
 </table>
 
-Concernant ce flux, il est attendu en réponse du LTLE, lorsque la ressource est crée:
+Concernant ce flux, il est attendu en réponse du LTLE, lorsque la ressource est créée:
 
 * Un code 200 OK
 * Un bundle de type transaction-response dans le body
@@ -84,11 +84,11 @@ Concernant ce flux, il est attendu en réponse du LTLE, lorsque la ressource es
 
 L’envoi de ce flux se fera au travers d’un bundle de type [Transaction](https://build.fhir.org/http.html#transaction).
 
-L’ API FHIR (ici le LTLE) recevant ce POST Bundle devra renvoyer un autre bundle de type transaction-response contenant l’URL de call back. L’appel de cette URL permettra d’appeler l’IHM du LTLE via une requête GET. Il faudra rajouter une extension avec cette URL dans la ressource Bundle. 
+L’API FHIR (ici le LTLE) recevant ce POST Bundle devra renvoyer un autre bundle de type transaction-response contenant l’URL de call back. L’appel de cette URL permettra d’appeler l’IHM du LTLE via une requête GET. Il faudra rajouter une extension avec cette URL dans la ressource Bundle. 
 
 Afin de modéliser la demande, notre choix s’est porté sur la ressource ServiceRequest. En effet, cette ressource est utilisée pour une demande d'intervention, de diagnostic ou de tout autre service à planifier, proposer ou réaliser.
 
-Cette ressource FHIR (ServiceRequest) peut être liée à des ressources modélisants les professionnels, les structures, et les offres, elle est donc adéquate.
+Cette ressource FHIR (ServiceRequest) peut être liée à des ressources modélisant les professionnels, les structures, et les offres, elle est donc adéquate.
 
 De plus, bien que la norme FHIR permette que l’auteur soit une structure, le code de la santé publique précise que l’auteur d’une demande de téléexpertise est nécessairement un professionnel de santé. Cependant, lorsque la demande de téléexpertise émane d’un professionnel en structure, le FINESS de son entité géographique doit être véhiculé afin de permettre la facturation et nous devons donc proposer de véhiculer le FINESS au travers de ressources FHIR décrivant les structures (ie. Organization).
 
@@ -96,9 +96,9 @@ La ressource ServiceRequest sera également utilisée pour porter les informatio
 
 Par défaut, ESEA Confluences Téléexpertise enverra la demande au statut « draft ».
 
-Lors de l’envoi du bundle, ce dernier contiendra à minima une ressource ServiceRequest, une ressource Patient, 3 ressources décrivant l’auteur (le requérant) : Practitioner, PractitionerRole et une ressource optionnelle décrivant l’offre ciblée: HealthcareService
+Lors de l’envoi du bundle, ce dernier contiendra au minimum une ressource ServiceRequest, une ressource Patient, 3 ressources décrivant l’auteur (le requérant) : Practitioner, PractitionerRole et une ressource optionnelle décrivant l’offre ciblée: HealthcareService
 
-Il est attendu que le LTLE réponde un code http(s) 200 OK avec en retour un bundle de type "transaction-response" qui contiendra le lien de redirection vers le brouillon créé dans l'outil (Link->URL).
+Il est attendu que le LTLE réponde par un code HTTP(S) 200 OK avec en retour un bundle de type "transaction-response" qui contiendra le lien de redirection vers le brouillon créé dans l'outil (Link->URL).
 
 Sinon, un code HTTP 500 Internal Server Error est retourné avec une ressource OperationOutcome contenant le détail des erreurs et avertissements résultant du traitement des entrées du Bundle.
 
@@ -112,15 +112,15 @@ Un code HTTP 403 Forbidden est retourné lorsque l’authentification ne possèd
 
 Un code HTTP 400 Bad Request est retourné lorsqu’il y a des erreurs dans la requête.
 
-Un code HTTP 404 Unknown est retourné si la ressource ciblée est introuvable.
+Un code HTTP 404 Not Found est retourné si la ressource ciblée est introuvable.
 
-Un code http 503 Service unavailable est retourné si la ressource ciblée est plantée.
+Un code HTTP 503 Service Unavailable est retourné si le service est indisponible.
 
 ### Standards utilisés
 
 Ces spécifications techniques se basent sur le standard HL7 FHIR (R4). Elles font référence à un certain nombre de ressources du standard ainsi qu’aux spécifications de l’API RESTful FHIR (R4), basée sur le protocole http(s). La syntaxe retenue est la syntaxe JSON.
 
-Les ressources et profils français utilisés en base de nos surspécifications sont les suivants :
+Les ressources et profils français utilisés comme base de nos surspécifications sont les suivants :
 
 * ServiceRequest (NM 2) : profil [ServiceRequest](https://hl7.org/fhir/R4/servicerequest.html#12.14)
 * Patient (NM N) : profil [fr-core-patient-ins](https://hl7.fr/ig/fhir/core/StructureDefinition/fr-core-patient-ins)
@@ -139,7 +139,7 @@ Les ressources et profils français utilisés en base de nos surspécifications 
 
 ### Contenu des flux
 
-Nous décrivons ici les surcontraintes par rapports aux profils standards indiqués supra. Nous avons également laissé les attributs obligatoires.
+Nous décrivons ici les surcontraintes par rapport aux profils standards indiqués supra. Nous avons également laissé les attributs obligatoires.
 
 Dans toutes les ressources décrites ci-après, les éléments « meta » sont obligatoires (source et profile).
 

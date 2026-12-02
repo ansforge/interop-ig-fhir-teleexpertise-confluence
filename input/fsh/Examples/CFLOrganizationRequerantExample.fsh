@@ -3,8 +3,6 @@ InstanceOf: cfl-organization
 Usage: #example
 Description: "Exemple de ressource Organization dans une pré-demande de téléexpertise"
 
-
-
 * identifier[rppsRang].use = #official
 * identifier[rppsRang].system = "https://rppsrang.esante.gouv.fr"
 * identifier[rppsRang].value = "10001389462001"

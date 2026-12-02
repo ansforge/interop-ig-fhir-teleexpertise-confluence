@@ -5,6 +5,5 @@ Description: "Extension créée pour spécifier l'URL pointant la demande de té
 * ^context.type = #element
 * ^context.expression = "ServiceRequest"
 
-  
 *  value[x] only url
 *  valueUrl 1..1

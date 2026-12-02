@@ -5,7 +5,6 @@ Description: "Extension créée pour spécifier l'état d'une demande active. So
 * ^context.type = #element
 * ^context.expression = "ServiceRequest"
 
-  
 * value[x] only CodeableConcept
 * valueCodeableConcept from ActiveStatus (required)
 

@@ -39,7 +39,6 @@ parameters: #Parameters list - https://build.fhir.org/ig/FHIR/fhir-tools-ig/Code
     translation-sources:
       - input/translations/en
 
-
 pages:
     index.md:
         title: Accueil

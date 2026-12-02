@@ -16,7 +16,6 @@ Tous les utilisateurs devront être des professionnels habilités inscrits dans 
 
 Enfin, cette IHM nécessite une authentification Pro Santé Connect (PSC).
 
-
 #### Fonctionnalités
 
 Quatre fonctionnalités sont identifiées : 
@@ -46,7 +45,6 @@ Quatre fonctionnalités sont identifiées :
 
     - A la page d’une demande déjà saisie afin de pouvoir notamment rajouter des informations si besoin et consulter le compte-rendu du requis. 
 
-
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./workflow-requerant.png" alt="workflow d'un envoi d'une demande de téléexpertise" style="max-width: 100%; height: auto; text-align: center;">
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 1. workflow d'un envoi d'une demande de téléexpertise</p>
@@ -55,7 +53,6 @@ Quatre fonctionnalités sont identifiées :
 ### Récupération de l’offre opérationnelle de téléexpertise
 
 Seules les offres qui remplissent toutes les conditions suivantes sont à exposer : 
-
 
 <style>
     .mon-tableau { width: 100%; border-collapse: collapse; font-family: sans-serif; }
@@ -86,7 +83,6 @@ Seules les offres qui remplissent toutes les conditions suivantes sont à expose
             OU « Téléexpertise en plus de 7 jours » (code 12)</td>
     </tr>
 </table>
-
 
 <table class="mon-tableau">
     <tr >
@@ -150,7 +146,6 @@ Le critère offre est traité ainsi :
     </tr>
    </table> 
 
-
 La requête ROR devra utiliser le modificateur FHIR _revinclude afin de récupérer le nom/prénom des professionnels associés à l’offre de Téléexpertise.
 
 ### Gestion des comptes utilisateurs (ici Requérants)
@@ -162,8 +157,6 @@ Nous utiliserons les API REST du standard FHIR afin de standardiser les échange
 Afin d’optimiser l’expérience utilisateur, il est nécessaire d’automatiser la création de compte utilisateur dans le LTLE. C'est ce qu'on appelle l'inscription silencieuse.
 Pour ce faire, nous utiliserons les données administratives du requérant présents dans la ressource FHIR Practitioner contenue dans le Bundle de la demande envoyée vers le LTLE. 
 Le bundle de la demande est envoyé lorsque le requérant a choisi l’offre qui lui correspond et cliqué sur le bouton d’envoi.
-
-
 
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./flux-post-practitioner.png" alt="flux post pract" style="max-width: 100%; height: auto; text-align: center;">

@@ -17,4 +17,3 @@ Description:    "Profil décrivant une demande de téléexpertise issue de Servi
 * extension contains ServiceRequestSplitActiveStatusExtension named SplitActiveStatus 0..1
 * extension contains patient-consent named PatientConsent 0..1
 
-

@@ -4,9 +4,7 @@ Id: cfl-practitioner-role
 Title: "CFL PractitionerRole Profile"
 Description: "Profil issu de AsPractitionerRoleProfile"
 
-
 * identifier[numeroAm]  1..1
-
 
 * active 0..1
 * practitioner 1..1

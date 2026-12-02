@@ -2,7 +2,6 @@
 
 *Ce document est la propriété exclusive du GIP GRADES ESEA Nouvelle-Aquitaine. Toute reproduction intégrale ou partielle ainsi que son utilisation, ou la communication à des tiers, sans l’autorisation explicite des auteurs, est illicite.*
 
-
 Dans le cadre du projet Confluences Téléexpertise, un professionnel de santé (requérant) pourra accéder à partir de son logiciel métier (logiciel requérant, DPI ou DUI) à un annuaire d’offres de téléexpertise (TLE) adossé au ROR et mis à disposition par Confluence Téléexpertise. Le but de ce flux est donc de pouvoir envoyer les données administratives du patient et du requérant, qui seront les premiers éléments constitutifs d’une demande, à partir du logiciel métier vers Confluences Téléexpertise. Ces données récupérées par Confluence seront ensuite transmises via le flux de demande au logiciel de téléexpertise (LTLE) et seront utilisées comme pré remplissage de la demande dans le LTLE.
 
 Pour cela, nous avons identifié deux hypothèses techniquement distinctes :
@@ -13,11 +12,7 @@ Dans ce cas, il y aura l’obligation pour l’industriel éditeur choisissant d
 
 -	Cas 2 : Le logiciel requérant appelle l’IHM Confluences développée par ESEA, ce faisant, il passe le contexte administratif de la demande. Ce contexte patient et requérant pourra être envoyé soit directement sous dans une requête POST simple, soit via une API FHIR avec des requêtes « Create » (POST) vers Confluences (de la même manière que le cas 1). L’utilisation de requêtes simples a pour intérêt de nécessiter moins de développement.
 
-
-
 Le document est structuré de manière à présenter les séquences des cas 1 et 2 puis de présenter les messages FHIR / contexte en POST simple.
-
-
 
 ### Cas d’usages
 
@@ -26,27 +21,20 @@ Le document est structuré de manière à présenter les séquences des cas 1 et
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 1. UseCase Administratif</p>
 </div>
 
-
 ### Vue fonctionnelle de la demande de Téléexpertise partant du logiciel métier requérant
-
 
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./vue-fonctionnelle-preremplie.png" alt = " Vue fonctionnelle (UML) de l’objet demande preremplie" style="width: 100%; height: auto; text-align: center;">
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 2. Vue fonctionnelle d'une demande préremplie par le logiciel requérant</p>
 </div>
 
-
 Il s’agit ci-dessus de la représentation FHIR du flux, toutefois, lors de l’envoi en POST simple, les mêmes concepts sont envoyés.
-
-
 
 ### Envoi du flux en FHIR
 
 #### Protocoles
 
 L’émission des flux données administrative par le logiciel requérant sera faite à travers des requêtes de type POST.
-
-
 
 <style>
     .mon-tableau { width: 100%; border-collapse: collapse; font-family: sans-serif; }
@@ -89,7 +77,6 @@ L’émission des flux données administrative par le logiciel requérant sera f
 
 Les protocoles et la sécurité de ceux-ci peuvent évoluer pour suivre l’état de l’art dans ce domaine.
 
-
 #### Structures des flux
 
 <table class="mon-tableau">
@@ -103,8 +90,6 @@ Les protocoles et la sécurité de ceux-ci peuvent évoluer pour suivre l’éta
     </tr>
 </table>
 
-
-
 **Cas 1 :**
 
 <div style="max-width: 100vw; overflow: hidden;">
@@ -112,19 +97,14 @@ Les protocoles et la sécurité de ceux-ci peuvent évoluer pour suivre l’éta
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 3. Diagramme de séquence IHM intégrée au logiciel métier requérant. Flux FHIR de demande.</p>
 </div>
 
-
 **Cas 2 :**
-
 
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./cas2.png" alt="Diagramme de séquence" style="max-width: 100%; height: auto; text-align: center;">
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 4. Diagramme de séquence IHM Confluences. Flux FHIR de demande.</p>
 </div>
 
-
 Afin de pouvoir envoyer la demande de téléexpertise depuis l’IHM vers le LTLE, il faut au préalable que l’IHM connaisse l’instigateur de la demande (le requérant) et quel patient est concerné. Pour cela, le logiciel requérant envoie des données concernant ces deux entités.
-
-
 
 Les données pertinentes à envoyer sont : 
 
@@ -148,11 +128,7 @@ Un code HTTP 404 Unknown est retourné si la ressource ciblée est introuvable.
 
 Un code http 503 Service unavailable est retourné si la ressource ciblée est plantée.
 
-
-
 #### Standards utilisés
-
-
 
 Ces spécifications techniques se basent sur le standard HL7 FHIR (R4). Elles font référence à un certain nombre de ressources du standard ainsi qu’aux spécifications de l’API RESTful FHIR (R4), basée sur le protocole http(s). La syntaxe retenue est la syntaxe JSON.
 
@@ -165,11 +141,7 @@ Les ressources et profils français utilisés en base de nos surspécifications 
 * Bundle (NM N) : profil [Bundle](https://www.hl7.org/fhir/R4/bundle.html#2.36)
 * Organization (NM 3) : profil [AS Organization](https://interop.esante.gouv.fr/ig/fhir/annuaire/StructureDefinition/as-organization)
 
-
-
 #### Contenu des flux
-
-
 
 Nous décrivons ici les surcontraintes par rapports aux profils standards indiqués supra. Nous avons également laissé les attributs obligatoires.
 
@@ -177,9 +149,7 @@ Dans toutes les ressources décrites ci-après, les éléments « meta » sont
 
 Voir les profils dans la catégorie "liste des profils".
 
-
 ### Flux POST Simple
-
 
 Nous vous proposons également d’envoyer les informations administratives du patient et du requérant dans un flux POST simple et sécurisé (HTTPS) en alternative du FHIR.
 
@@ -191,7 +161,6 @@ Le body de ce flux POST sera au format JSON et contiendra les clés suivantes :
   <img src="./diagramme-sequence-post-simple.png" alt="Diagramme de séquence" style="max-width: 100%; height: auto; text-align: center;">
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 5. Diagramme de séquence IHM Confluences. Flux POST simple données administratives.</p>
 </div>
-
 
 Lors de l’envoie d’une requête POST, Confluence renverra l’id de téléexpertise qui pourra être utilisée par le logiciel requérant pour s’y référencer de manière unique en cas de succès (code 200 OK).
 
@@ -218,7 +187,6 @@ Nom de naissance du patient
 
 Obligatoire : Chaîne de caractère
 Prénom du patient
-
 
 -	Patient_FamilyName :
 
@@ -291,7 +259,6 @@ Obligatoire : F ou T
 T Requérant salarié d’une structure 
  F Requérant est libéral
 Règle de gestion :  Si True, on devra récupérer l’attribut Requester.Organization obligatoirement
-
 
 **Exemple d’un body :** 
 

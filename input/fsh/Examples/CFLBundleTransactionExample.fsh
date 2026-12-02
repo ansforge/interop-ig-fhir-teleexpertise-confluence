@@ -31,7 +31,6 @@ Description: "Transaction contenant une demande de téléexpertise et ses ressou
 * entry[=].request.method = #POST
 * entry[=].request.url = "PractitionerRole"
 
-
 // ServiceRequest
 * entry[+].fullUrl = "urn:uuid:66666666-6666-4666-8666-666666666666"
 * entry[=].resource = CFLServiceRequestRequerantExample

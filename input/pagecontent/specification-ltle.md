@@ -1,14 +1,11 @@
 
 *Ce document est la propriété exclusive du GIP GRADES ESEA Nouvelle-Aquitaine. Toute reproduction intégrale ou partielle ainsi que son utilisation, ou la communication à des tiers, sans l’autorisation explicite des auteurs, est illicite.*
 
-
 Ce chapitre décrit les données liées à la demande effectuée par un professionnel de santé requérant. Il s’agit d’un flux d’envoi depuis ESEA confluences téléexpertise et le logiciel de téléexpertise (LTLE).
 
 Nous avons fait le choix de normer ce flux en FHIR (R4) qui est la norme d’API la plus utilisée à ce jour en santé.
 
 Étant donné qu’il n’existe pas de CI-SIS ni de modélisation française adapté à notre cas d’usage, nous avons essayé de se rapprocher le plus possible des volets CI-SIS proches fonctionnellement (ROR, Annuaire Santé) et lorsque ce n’était pas possible, nous avons modélisé à partir de [FrCore](https://hl7.fr/ig/fhir/core/) d’InteropSanté France.
-
-
 
 ### Cas d’usages
 
@@ -19,10 +16,7 @@ Nous avons fait le choix de normer ce flux en FHIR (R4) qui est la norme d’API
 
 ### Protocoles
 
-
-
 #### Flux demande
-
 
 L’émission des flux de demandes de téléexpertise par Confluence Téléexpertise sera faite à travers des requêtes de type POST.
 
@@ -67,7 +61,6 @@ L’émission des flux de demandes de téléexpertise par Confluence Téléexper
 
 ### Structure des flux
 
-
 <table class="mon-tableau">
     <tr>
         <td>Nom du flux</td>
@@ -79,26 +72,19 @@ L’émission des flux de demandes de téléexpertise par Confluence Téléexper
     </tr>
 </table>
 
-
-
 Concernant ce flux, il est attendu en réponse du LTLE, lorsque la ressource est crée:
 
 * Un code 200 OK
 * Un bundle de type transaction-response dans le body
-
-
 
 <div style="max-width: 100vw; overflow: hidden;">
  <img src="./flux-demande.png" alt = "Flux de demande de Téléexpertise" style="max-width: 100%; height: auto; text-align: center;">
  <p class="caption" style = "text-align: center; font-style: italic;">Figure 2. Flux de demande de Téléexpertise</p>
 </div>
 
-
-
 L’envoi de ce flux se fera au travers d’un bundle de type [Transaction](https://build.fhir.org/http.html#transaction).
 
 L’ API FHIR (ici le LTLE) recevant ce POST Bundle devra renvoyer un autre bundle de type transaction-response contenant l’URL de call back. L’appel de cette URL permettra d’appeler l’IHM du LTLE via une requête GET. Il faudra rajouter une extension avec cette URL dans la ressource Bundle. 
-
 
 Afin de modéliser la demande, notre choix s’est porté sur la ressource ServiceRequest. En effet, cette ressource est utilisée pour une demande d'intervention, de diagnostic ou de tout autre service à planifier, proposer ou réaliser.
 
@@ -130,10 +116,7 @@ Un code HTTP 404 Unknown est retourné si la ressource ciblée est introuvable.
 
 Un code http 503 Service unavailable est retourné si la ressource ciblée est plantée.
 
-
 ### Standards utilisés
-
-
 
 Ces spécifications techniques se basent sur le standard HL7 FHIR (R4). Elles font référence à un certain nombre de ressources du standard ainsi qu’aux spécifications de l’API RESTful FHIR (R4), basée sur le protocole http(s). La syntaxe retenue est la syntaxe JSON.
 
@@ -147,28 +130,18 @@ Les ressources et profils français utilisés en base de nos surspécifications 
 * HealthcareService (NM 2): profil [ROR HealthcareService](https://interop.esante.gouv.fr/ig/fhir/ror/StructureDefinition-ror-healthcareservice.html)
 * Organization (NM 3) : profil [AS Organization](https://interop.esante.gouv.fr/ig/fhir/annuaire/StructureDefinition/as-organization)
 
-
-
 ### Vue fonctionnelle de la demande de TLE
-
-
 
 <div style="max-width: 100vw; overflow: hidden;">
   <img src="./vue-fonctionnelle-demande.png" alt = " Vue fonctionnelle (UML) de l’objet demande de téléexpertise" style="width: 100%; height: auto; text-align: center;">
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 3. Vue fonctionnelle (UML) de l’objet demande de téléexpertise</p>
 </div>
 
-
-
 ### Contenu des flux
-
-
 
 Nous décrivons ici les surcontraintes par rapports aux profils standards indiqués supra. Nous avons également laissé les attributs obligatoires.
 
 Dans toutes les ressources décrites ci-après, les éléments « meta » sont obligatoires (source et profile).
 
 Voir les profils dans la catégorie "liste des profils".
-
-
 

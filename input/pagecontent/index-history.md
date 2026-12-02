@@ -11,7 +11,6 @@ Ce guide d'implémentation décrit les échanges FHIR entre le logiciel requéra
 </div>
 {% endif %}
 
-
 {% if site.data.info.releaselabel == 'public-comment' %}
 <div style="width: 65%">
 <blockquote class="stu-note">
@@ -22,7 +21,6 @@ Ce guide d'implémentation décrit les échanges FHIR entre le logiciel requéra
 </blockquote>
 </div>
 {% endif %}
-
 
 <!--  A décommenter si CI-SIS
 <div class="figure">
@@ -45,7 +43,6 @@ Enfin, cette IHM nécessite une authentification PSC.
   <img src="./workflow-requerant.png" alt="workflow d'un envoi d'une demande de téléexpertise" style="max-width: 100%; height: auto; text-align: center;">
   <p class="caption" style = "text-align: center; font-style: italic;">Figure 1. workflow d'un envoi d'une demande de téléexpertise</p>
 </div>
-
 
 ### Gestion des comptes utilisateurs (ici Requérants)
 

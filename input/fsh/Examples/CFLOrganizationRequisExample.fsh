@@ -3,7 +3,6 @@ InstanceOf: cfl-organization
 Usage: #example
 Description: "Exemple de ressource Organization d'un requis dans une pré-demande de téléexpertise"
 
-
 * identifier[finess].use = #official
 * identifier[finess].system = "https://finess.esante.gouv.fr"
 * identifier[finess].value = "330781196"

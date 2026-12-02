@@ -9,6 +9,8 @@ Description: "Profil issu de FRCorePatientINSProfile"
 * name 1..*
 * name.use from NameUseUsualOrOfficial (required)
 * name.use ^short = "usual | official"
+
+* name.use ^short = "usual | official"
 * name.family 1..1
 * name.given 1..1
 * gender 1..1

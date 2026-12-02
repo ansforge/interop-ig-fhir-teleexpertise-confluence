@@ -168,96 +168,101 @@ En cas d’erreurs, les codes 400s et 500s seront retournés.
 
 **Paramètres :**
 
--	Patient_identifier : 
+-	Patient_identifier : \
 
-Obligatoire : 
+Obligatoire : \
 Identifiant du patient (INS NIR si connu sinon IPP)
 
--	Patient_NirAyantDroit :
+-	Patient_NirAyantDroit :\
 
- Optionnel : 15 chiffres (peut contenir des lettres pour les départements Corse)
+ Optionnel : 15 chiffres (peut contenir des lettres pour les départements Corse)\
  Numéro de Sécurité Sociale de l’ayant droit si le patient est mineur
 
--	Patient_BirthName : 
+-	Patient_BirthName : \
 
-Obligatoire : Chaîne de caractères
+Obligatoire : Chaîne de caractères\
 Nom de naissance du patient
 
--	Patient_givenName :
+-	Patient_givenName :\
 
-Obligatoire : Chaîne de caractères
+Obligatoire : Chaîne de caractères\
 Prénom du patient
 
--	Patient_FamilyName :
+-	Patient_FamilyName :\
 
-Obligatoire : Chaîne de caractères
+Obligatoire : Chaîne de caractères\
 Nom de famille du patient
 
--	Patient_gender : 
+-	Patient_gender : \
 
-Obligatoire : M ou F
+Obligatoire : M ou F\
 Sexe du patient
  
--	Patient_birthdate : 
+-	Patient_birthdate : \
 
-Obligatoire : format à définir
+Obligatoire : format à définir\
 Date de naissance du patient
 
--	Patient_birthplace : 
+-	Patient_birthplace : \
 
-Obligatoire : 5 chiffres
+Obligatoire : 5 chiffres\
 Code INSEE de naissance du patient 
 
--	Patient_multipleBirth : 
+-	Patient_multipleBirth : \
 
-Obligatoire : 1 chiffre
+Obligatoire : 1 chiffre\
 Rang gémellaire du patient
 
--	Patient_address : 
+-	Patient_address : \
 
-Optionnel : chaîne de caractères
+Optionnel : chaîne de caractères\
 Adresse du patient
 
--	Patient_Contact : 
+-	Patient_Contact : \
 
-Optionnel : Mail ou téléphone
+Optionnel : Mail ou téléphone\
 Point de contact du patient
 
--	Requester_RPPS :
+- Patient_consent : \
 
-Obligatoire : 11 chiffres
+  Obligatoire : boolean \
+  Consentement du patient
+
+-	Requester_RPPS :\
+
+Obligatoire : 11 chiffres\
 Numéro RPPS du requérant
 
--	Requester_ADELI :
+-	Requester_ADELI :\
  
-Obligatoire : 9 chiffres
+Obligatoire : 9 chiffres\
 Numéro ADELI du requérant
 
--	Requester_FamilyName : 
+-	Requester_FamilyName : \
 
-Obligatoire : chaîne de caractères
+Obligatoire : chaîne de caractères\
 Nom de famille du requérant
 
--	Requester_GivenName : 
+-	Requester_GivenName : \
 
-Obligatoire : chaîne de caractères
+Obligatoire : chaîne de caractères\
 Prénom du requérant
 
--	Requester_Specialty :
+-	Requester_Specialty :\
 
-Obligatoire ? : JDV Spécialité Ordinale
+Optionnel : JDV Spécialité Ordinale\
 Spécialité du requérant
 
--	Requester_Organization : 
+-	Requester_Organization : \
 
-Optionnel : 9 chiffres
+Optionnel : 9 chiffres\
 Numéro FINESS géographique
 
--	Requester_ISOrganization : 
+-	Requester_ISOrganization : \
 
-Obligatoire : F ou T
-T Requérant salarié d’une structure 
- F Requérant est libéral
+Obligatoire : F ou T\
+T Requérant salarié d’une structure\ 
+F Requérant est libéral\
 Règle de gestion :  Si True, on devra récupérer l’attribut Requester.Organization obligatoirement
 
 **Exemple d’un body :** 
@@ -275,7 +280,8 @@ Règle de gestion :  Si True, on devra récupérer l’attribut Requester.Organ
     "Patient_birthplace": "75345",
     "Patient_multipleBirth": "1",
     "Patient_address": "17 rue Villeneuve Bordeaux",
-    "Patient_Contact": "bruce.wayne@gmail.com"
+    "Patient_Contact": "bruce.wayne@gmail.com",
+    "Patient_consent": "T"
   },
   "author_rpps": {
     "Requester_RPPS": "1648593749374",

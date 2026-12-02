@@ -175,8 +175,8 @@ Identifiant du patient (INS NIR si connu sinon IPP)
 
 -	Patient_NirAyantDroit :\
 
- Optionnel : 15 chiffres (peut contenir des lettres pour les départements Corse)\
- Numéro de Sécurité Sociale de l’ayant droit si le patient est mineur
+Optionnel : 15 chiffres (peut contenir des lettres pour les départements Corse)\
+Numéro de Sécurité Sociale de l’ayant droit si le patient est mineur
 
 -	Patient_BirthName : 
 
@@ -225,8 +225,8 @@ Point de contact du patient
 
 - Patient_consent : 
 
-  Obligatoire : boolean \
-  Consentement du patient
+Obligatoire : boolean \
+Consentement du patient
 
 -	Requester_RPPS :
 

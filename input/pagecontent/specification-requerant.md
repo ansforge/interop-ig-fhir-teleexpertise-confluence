@@ -10,7 +10,7 @@ Pour cela, nous avons identifié deux hypothèses techniquement distinctes :
 Dans ce cas, l’éditeur devra implémenter une API FHIR côté logiciel requérant qui fera des requêtes « Create » (POST) vers Confluences.
 Dans ce cas, il y aura l’obligation pour l’industriel éditeur choisissant de développer sa propre IHM de recherche de l’offre, de suivre des guidelines (qui feront l’objet d’un autre document de spécification) concernant l’affichage de l’offre TLE qui devra notamment être exhaustive et agnostique.
 
--	Cas 2 : Le logiciel requérant appelle l’IHM Confluences développée par ESEA, ce faisant, il passe le contexte administratif de la demande. Ce contexte patient et requérant pourra être envoyé soit directement dans une requête POST simple, soit via une API FHIR avec des requêtes « Create » (POST) vers Confluences (de la même manière que le cas 1). L’utilisation de requêtes simples a pour intérêt de nécessiter moins de développement.
+-	Cas 2 : Le logiciel requérant appelle l’IHM Confluences développée par ESEA, ce faisant, il passe le contexte administratif de la demande. Ce contexte patient et requérant pourra être envoyé soit directement dans une requête POST simple, soit via une API FHIR avec des requêtes « Create » (POST) vers Confluences (de la même manière que le cas 1). L’utilisation de requêtes simples a pour intérêt de nécessiter moins de développement dans une première itération de Confluences. A terme, afin de respecter les normes internationales et de simplifier les évolutions, le standard FHIR R4 sera privilégié plutôt que des formats à façon.
 
 Le document est structuré de manière à présenter les séquences des cas 1 et 2 puis de présenter les messages FHIR / contexte en POST simple.
 

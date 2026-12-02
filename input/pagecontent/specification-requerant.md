@@ -168,7 +168,7 @@ En cas d’erreurs, les codes 400s et 500s seront retournés.
 
 **Paramètres :**
 
--	Patient_identifier : \
+-	Patient_identifier : 
 
 Obligatoire : \
 Identifiant du patient (INS NIR si connu sinon IPP)
@@ -178,87 +178,87 @@ Identifiant du patient (INS NIR si connu sinon IPP)
  Optionnel : 15 chiffres (peut contenir des lettres pour les départements Corse)\
  Numéro de Sécurité Sociale de l’ayant droit si le patient est mineur
 
--	Patient_BirthName : \
+-	Patient_BirthName : 
 
 Obligatoire : Chaîne de caractères\
 Nom de naissance du patient
 
--	Patient_givenName :\
+-	Patient_givenName :
 
 Obligatoire : Chaîne de caractères\
 Prénom du patient
 
--	Patient_FamilyName :\
+-	Patient_FamilyName :
 
 Obligatoire : Chaîne de caractères\
 Nom de famille du patient
 
--	Patient_gender : \
+-	Patient_gender : 
 
 Obligatoire : M ou F\
 Sexe du patient
  
--	Patient_birthdate : \
+-	Patient_birthdate : 
 
 Obligatoire : format à définir\
 Date de naissance du patient
 
--	Patient_birthplace : \
+-	Patient_birthplace : 
 
 Obligatoire : 5 chiffres\
 Code INSEE de naissance du patient 
 
--	Patient_multipleBirth : \
+-	Patient_multipleBirth : 
 
 Obligatoire : 1 chiffre\
 Rang gémellaire du patient
 
--	Patient_address : \
+-	Patient_address : 
 
 Optionnel : chaîne de caractères\
 Adresse du patient
 
--	Patient_Contact : \
+-	Patient_Contact : 
 
 Optionnel : Mail ou téléphone\
 Point de contact du patient
 
-- Patient_consent : \
+- Patient_consent : 
 
   Obligatoire : boolean \
   Consentement du patient
 
--	Requester_RPPS :\
+-	Requester_RPPS :
 
 Obligatoire : 11 chiffres\
 Numéro RPPS du requérant
 
--	Requester_ADELI :\
+-	Requester_ADELI :
  
 Obligatoire : 9 chiffres\
 Numéro ADELI du requérant
 
--	Requester_FamilyName : \
+-	Requester_FamilyName : 
 
 Obligatoire : chaîne de caractères\
 Nom de famille du requérant
 
--	Requester_GivenName : \
+-	Requester_GivenName : 
 
 Obligatoire : chaîne de caractères\
 Prénom du requérant
 
--	Requester_Specialty :\
+-	Requester_Specialty :
 
 Optionnel : JDV Spécialité Ordinale\
 Spécialité du requérant
 
--	Requester_Organization : \
+-	Requester_Organization : 
 
 Optionnel : 9 chiffres\
 Numéro FINESS géographique
 
--	Requester_ISOrganization : \
+-	Requester_ISOrganization : 
 
 Obligatoire : F ou T\
 T Requérant salarié d’une structure\ 

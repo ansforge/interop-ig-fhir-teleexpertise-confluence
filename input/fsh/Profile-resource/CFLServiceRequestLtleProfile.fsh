@@ -13,6 +13,6 @@ Description:    "Profil décrivant la demande de téléexpertise transmise au lo
 * note 0..0
 * reasonReference 0..0
 * supportingInfo only Reference(RORHealthcareService)
-* extension contains ServiceRequestSplitActiveStatusExtension named SplitActiveStatus 0..1
+* extension contains ServiceRequestStatusReasonExtension named statusReason 0..1
 * extension contains url-ltle named urlLtle 1..1
 * extension contains patient-consent named PatientConsent 0..1

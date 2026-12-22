@@ -11,6 +11,8 @@ Suite aux différents échanges avec les éditeurs, et souhaitant prendre en com
 
 Les éditeurs de LTLE devront implémenter l’une ou l’autre des deux méthodes.
 
+Quelle que soit la méthode, la ressource ServiceRequest échangée dans les flux de statuts respecte le profil [CFL ServiceRequest Suivi](StructureDefinition-cfl-service-request-suivi.html). Les profils [Requérant](StructureDefinition-cfl-service-request-requerant.html) et [LTLE](StructureDefinition-cfl-service-request-ltle.html), dont le statut est fixé à `draft`, ne concernent que l'envoi initial de la demande. L'extension [split-active-status](StructureDefinition-split-active-status.html) n'est autorisée que lorsque le statut est `active`.
+
 Pour rappel voici le cycle de vie des statuts d’une demande : 
 
 <div style="max-width: 100vw; overflow: hidden;">

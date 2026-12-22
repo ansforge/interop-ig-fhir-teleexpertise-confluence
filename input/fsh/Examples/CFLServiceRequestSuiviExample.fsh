@@ -1,5 +1,5 @@
 Instance: CFLServiceRequestSuiviExample
-InstanceOf: cfl-service-request-suivi
+InstanceOf: cfl-service-request-ltle
 Usage: #example
 Title: "Exemple de suivi d'une demande de téléexpertise"
 Description: "Exemple de ressource ServiceRequest : demande prise en charge par le requis"
@@ -19,4 +19,5 @@ Description: "Exemple de ressource ServiceRequest : demande prise en charge par 
 * performer = Reference(CFLPractitionerRoleRequisExample)
   * type = "PractitionerRole"
 
-* extension[SplitActiveStatus].valueCodeableConcept = ActiveStatusCS#in_progress "in progress"
+* extension[urlLtle].valueUrl = "https://Logiciel_LTLE.fr/offre_pediatrique_Bordeaux"
+* extension[statusReason].valueCodeableConcept = ActiveStatusCS#in_progress "in progress"

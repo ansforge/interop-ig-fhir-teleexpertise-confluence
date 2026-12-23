@@ -1,16 +1,15 @@
 {
-    "package-id" : "ans.fhir.fr.[todo]",
-    "version" : "[todo]",
-    "path" : "https://interop.esante.gouv.fr/ig/fhir/[todo]",
-    "mode" : "milestone",
-    "status" : "release",
+    "package-id" : "ans.fhir.fr.teleexpertise-confluence",
+    "version" : "0.1.0-ballot",
+    "path" : "https://interop.esante.gouv.fr/ig/fhir/teleexpertise-confluence/0.1.0-ballot",
+    "mode" : "working",
+    "status" : "ballot",
     "sequence" : "STU1",
-    "title" : "[todo]",
     "first" : true,
-    "desc" : "[todo]",
-    "ci-build" : "https://ansforge.github.io/[todo]",
-    "category" : "[todo]",
-    "introduction" : "[todo]",
-    "changes": "change-log.html"
-
-  }
+    "title" : "Confluences Téléexpertise",
+    "desc" : "Mise en relation entre un requérant et un requis de téléexpertise, chacun depuis son logiciel métier, via les API REST FHIR.",
+    "ci-build" : "https://ansforge.github.io/interop-ig-fhir-teleexpertise-confluence/main/ig/",
+    "category" : "Care Coordination",
+    "introduction" : "Ce guide d'implémentation décrit les échanges FHIR d'une demande de téléexpertise entre le logiciel du requérant, Confluences Téléexpertise et le logiciel de téléexpertise (LTLE).",
+    "changes" : "change-log.html"
+}

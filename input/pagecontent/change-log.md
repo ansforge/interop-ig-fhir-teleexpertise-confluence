@@ -1,9 +1,13 @@
-### version xxx
+### version 0.1.0-ballot
 
-**Release xxx de l'Implementation Guide FHIR xxx.**
+**Release 0.1.0-ballot de l'Implementation Guide FHIR Confluences Téléexpertise (concertation).**
 
-URL : <https://interop.esante.gouv.fr/ig/fhir/xxx>
+URL : <https://interop.esante.gouv.fr/ig/fhir/teleexpertise-confluence/0.1.0-ballot>
 
-[Modifications apportées dans cette release](https://github.com/ansforge/xxx/milestone/10?closed=1) :
+Première version publiée : flux de contexte administratif, flux de la demande et flux des statuts, avec les profils et exemples FHIR associés.
 
-* [narratif] modification xxx [numéro d'issue](https://github.com/ansforge/xxx/issues/numéro d'issue)
+[Modifications apportées dans cette release](https://github.com/ansforge/interop-ig-fhir-teleexpertise-confluence/milestone/1?closed=1) :
+
+* Réconciliation du contenu téléexpertise [#4](https://github.com/ansforge/interop-ig-fhir-teleexpertise-confluence/pull/4)
+* Réorganisation et nommage des exemples FSH [#5](https://github.com/ansforge/interop-ig-fhir-teleexpertise-confluence/pull/5)
+* Suggestions de review PR #4, correction de typos et refonte du menu [#6](https://github.com/ansforge/interop-ig-fhir-teleexpertise-confluence/pull/6)

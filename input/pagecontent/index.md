@@ -6,7 +6,7 @@
 </div>
 {% endif %}
 
-{% if site.data.info.releaselabel == 'public-comment' %}
+{% if site.data.info.releaselabel == 'ballot' %}
 <div style="width: 65%">
 <blockquote class="stu-note">
 <p>

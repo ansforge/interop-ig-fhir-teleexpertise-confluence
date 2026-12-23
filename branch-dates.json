@@ -1,0 +1,12 @@
+{
+  "Corrections-et-ajouts-FHIR": "2026-12-03T10:30:20Z",
+  "fix/profil-suivi-statuts": "2026-12-22T16:18:31Z",
+  "fix/publication-request-registry": "2026-12-23T08:55:10Z",
+  "fix/references-bundle-transaction": "2026-12-22T16:21:57Z",
+  "main": "2026-12-23T08:57:10Z",
+  "nr-review": "2026-10-27T13:34:30Z",
+  "nr-review-2": "2026-10-27T14:51:03Z",
+  "reconciliation-contenu-teleexpertise": null,
+  "release/0.1.0-ballot": "2026-12-23T08:35:22Z",
+  "revert-3-revert-2-reconciliation-contenu-teleexpertise": "2026-12-02T09:42:14Z"
+}

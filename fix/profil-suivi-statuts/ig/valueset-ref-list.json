@@ -1,0 +1,40 @@
+{
+  "codeSystems" : [{
+    "url" : "https://interop.esante.gouv.fr/ig/fhir/teleexpertise-confluence/ValueSet/active-status",
+    "version" : "0.1.0",
+    "status" : "draft",
+    "name" : "ActiveStatus",
+    "title" : null,
+    "description" : "",
+    "systems" : ["https://interop.esante.gouv.fr/ig/fhir/teleexpertise-confluence/CodeSystem/active-status-cs"],
+    "uses" : {
+    },
+    "StructureDefinition-status-reason.html" : "Status Reason"
+  },
+  {
+    "url" : "https://interop.esante.gouv.fr/ig/fhir/teleexpertise-confluence/ValueSet/cfl-service-request-status",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "CFLServiceRequestStatus",
+    "title" : "CFL ServiceRequest Status",
+    "description" : "Statuts autorisés pour une demande de téléexpertise : draft ou active.",
+    "systems" : ["http://hl7.org/fhir/request-status"],
+    "uses" : {
+    },
+    "StructureDefinition-cfl-service-request-requerant.html" : "CFL ServiceRequest Requerant Profile",
+    "StructureDefinition-cfl-service-request-ltle.html" : "CFL ServiceRequest LTLE Profile"
+  },
+  {
+    "url" : "https://interop.esante.gouv.fr/ig/fhir/teleexpertise-confluence/ValueSet/name-use-usual-or-official",
+    "version" : "0.1.0",
+    "status" : "active",
+    "name" : "NameUseUsualOrOfficial",
+    "title" : "NameUse Usual Or Official",
+    "description" : "Types de noms autorisés pour un patient ou un professionnel : nom usuel (usual) ou nom officiel (official).",
+    "systems" : ["http://hl7.org/fhir/name-use"],
+    "uses" : {
+    },
+    "StructureDefinition-cfl-patient.html" : "CFL Patient Profile",
+    "StructureDefinition-cfl-practitioner.html" : "CFL Practitioner Profile"
+  }]
+}

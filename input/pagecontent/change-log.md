@@ -1,8 +1,8 @@
-### version 0.1.0-ballot
+### version 0.1.0
 
-**Release 0.1.0-ballot de l'Implementation Guide FHIR Confluences Téléexpertise (concertation).**
+**Release 0.1.0 de l'Implementation Guide FHIR Confluences Téléexpertise.**
 
-URL : <https://interop.esante.gouv.fr/ig/fhir/teleexpertise-confluence/0.1.0-ballot>
+URL : <https://interop.esante.gouv.fr/ig/fhir/teleexpertise-confluence>
 
 Première version publiée : flux de contexte administratif, flux de la demande et flux des statuts, avec les profils et exemples FHIR associés.
 
